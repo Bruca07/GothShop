@@ -1,0 +1,65 @@
+<div class="product-card">
+  <!-- Immagine del prodotto -->
+  <img [src]="product().img" alt="{{ product().name }}">
+
+  <!-- Nome prodotto -->
+  <h3>{{ product().name }}</h3>
+
+  <!-- Nome artista -->
+  <p class="artist-name">{{ product().artist.name }}</p>
+
+  <!-- Prezzo prodotto -->
+  <p class="price">Prezzo: € {{ product().cost }}</p>
+
+  <!-- Logica per mostrare stato o tasto Dettagli -->
+  @if(showStatus()) {
+    @if(product().inStock) {
+      <p class="available">Disponibile</p>
+    } @else {
+      <p class="not-available">Non disponibile</p>
+    }
+  } @else {
+    <button class="btn-detail" (click)="openDetails()">Dettagli</button>
+    <button class="btn-comment" (click)="toggleComments()">Commenti</button>
+  }
+<!-- TENDINA COMMENTI -->
+  @if(commentsOpen()) {
+  <div class="comments-drawer">
+    @if(loadingComments()) {
+      <p class="no-comments">Loading...</p>
+    } @else if(comments().length === 0) {
+      <p class="no-comments">No comments yet.</p>
+    } @else {
+      @for(comment of comments(); track comment.id) {
+        <app-comment-preview [comment]="comment" />
+      }
+    }
+  </div>
+
+}
+<!-- MODALE DETTAGLI -->
+@if(detailsOpen()) {
+  <div class="modal-overlay" (click)="closeDetails()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ product().name }} — Details</h3>
+        <button class="modal-close" (click)="closeDetails()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="section-label">Composition</p>
+        <div class="modal-row">
+          <span class="modal-key">Material</span>
+          <span class="modal-val">{{ product().material }}</span>
+        </div>
+        <hr class="modal-divider">
+        <p class="section-label">Available sizes</p>
+        <div class="sizes">
+          @for(size of getSizes(); track size) {
+            <span class="size-badge">{{ size }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}
+

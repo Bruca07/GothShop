@@ -1,0 +1,9 @@
+<h2>Archivio Prodotti</h2>
+
+<div class="product-grid">
+  @for (p of products(); track p.id) {
+    <app-product-preview [product]="p" [showStatus]="true"></app-product-preview>
+  } @empty {
+    <p>Non ci sono prodotti nell'archivio.</p>
+  }
+</div>

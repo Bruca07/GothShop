@@ -1,0 +1,9 @@
+<div class="container">
+      <div class="grid">
+         @for(c of comments(); track c.id){
+        <app-comment-preview [comment]="c"></app-comment-preview>
+      }
+      </div>
+     
+</div>
+

@@ -1,0 +1,24 @@
+
+<div class="picker-group">
+  <label for="artist-select">Seleziona l'Artista</label>
+  
+  <select 
+    id="artist-select" 
+    class="form-select"
+    (change)="onSelectionChange($event)">
+    
+    <option value="" disabled selected>-- Scegli un artista dalla lista --</option>
+    
+    @for (a of artists(); track a.id) {
+      <option [value]="a.id">
+        {{ a.name }}
+      </option>
+    } @empty {
+      <option value="" disabled>Caricamento artisti o lista vuota...</option>
+    }
+  </select>
+
+  @if (artists().length > 0) {
+    <p class="helper-text">Trovati {{ artists().length }} artisti nel database.</p>
+  }
+</div>

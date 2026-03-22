@@ -1,0 +1,33 @@
+<div class="form-container">
+  <h2>Aggiungi nuovo prodotto</h2>
+
+  <label>
+    Nome:
+    <input type="text" [(ngModel)]="name" placeholder="Nome prodotto">
+  </label>
+
+  <label>
+    Immagine (URL):
+    <input type="text" [(ngModel)]="img" placeholder="URL immagine">
+  </label>
+
+  <label>
+    Prezzo:
+    <input type ="number" [(ngModel)]="cost" placeholder="€"> </label>
+
+  <label>
+    Disponibile:
+    <input type="checkbox" [(ngModel)]="inStock">
+  </label>
+
+  <label> Artista:
+    <select [(ngModel)]="selectedArtist">
+      <option [ngValue]="null">Seleziona un artista</option>
+      @for (a of artists(); track a.id) {
+        <option [ngValue]="a">{{ a.name }}</option>
+      }
+    </select>
+  </label>
+  
+  <button (click)="saveProduct()">Salva Prodotto</button>
+</div>>

@@ -1,0 +1,22 @@
+<div class="comment-card">
+
+  <!-- Description -->
+  <p class="description">{{ comment().description }}</p>
+
+  <!-- Date -->
+  <p class="date">{{ comment().date | date:'dd/MM/yyyy' }}</p>
+
+  <!-- Author -->
+  <p class="author">{{ comment().author }}</p>
+
+  <!-- Stars -->
+  <div class="stars">
+    @for(s of getStars(comment().score); track s) {
+      <span class="star full">★</span>
+    }
+    @for(s of getEmptyStars(comment().score); track s) {
+      <span class="star empty">☆</span>
+    }
+  </div>
+
+</div>

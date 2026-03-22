@@ -1,0 +1,26 @@
+.picker-group {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #e6e6e6;
+}
+
+.form-select {
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #8b0000;
+  font-size: 1rem;
+  background-color: #1a1a1a;
+  color: #e6e6e6;
+}
+
+.helper-text {
+  font-size: 0.8rem;
+  color: #999;
+  margin-top: 0.3rem;
+}

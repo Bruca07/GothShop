@@ -1,0 +1,15 @@
+# ===== ANGULAR (Frontend) =====
+GSfront/node_modules/
+GSfront/dist/
+GSfront/.angular/
+
+# ===== SPRING (Backend) =====
+GSbackend/target/
+GSbackend/.mvn/
+GSbackend/*.jar
+GSbackend/*.war
+
+# ===== GENERALI =====
+.vscode/
+*.log
+.DS_Store

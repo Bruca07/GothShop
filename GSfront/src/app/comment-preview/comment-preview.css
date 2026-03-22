@@ -1,0 +1,44 @@
+/* Contenitore principale del commento */
+.comment-card {
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    border-left: 5px solid #8b0000;
+    color: #e6e6e6;
+}
+
+/* Nome dell'autore */
+.author {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #cc0000;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+/* Stile per la data */
+.date {
+    font-size: 0.85rem;
+    color: #999999;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* Corpo della descrizione */
+.description {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+    color: #e6e6e6;
+}
+
+/* Stelline */
+.stars {
+    margin-top: 8px;
+}
+
+.star.full  { color: #cc0000; font-size: 1.3rem; }
+.star.empty { color: #444444; font-size: 1.3rem; }

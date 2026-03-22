@@ -1,0 +1,44 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #0f0f0f;
+  color: #e6e6e6;
+  padding: 40px;
+}
+
+.archive-btn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  padding: 10px 25px;
+  background-color: #8b0000;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.archive-btn:hover {
+  background-color: #cc0000;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h2 {
+  font-family: 'Cinzel', serif;
+  color: #cc0000;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 5px #000;
+}
